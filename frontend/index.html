@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORCA — Ocean Intelligence</title>
+    <meta name="description" content="Explore regional ocean conditions, NOAA OISST, chlorophyll, weather and transparent marine risk screening with ORCA.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LANDING PAGE -->
+<section id="landingPage" class="landing-page">
+    <nav class="landing-nav">
+        <div class="brand">
+            <div class="brand-mark">◉</div>
+            <div>
+                <div class="brand-name">ORCA</div>
+                <div class="brand-subtitle">Ocean Reasoning & Coastal Advisor</div>
+            </div>
+        </div>
+        <button class="nav-launch" onclick="launchDashboard()">Launch ORCA →</button>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>REGIONAL MARINE DATA • INDIA</div>
+            <h1>The ocean is complex.<br><span>ORCA</span> makes it<br>understandable.</h1>
+            <p class="hero-description">Explore regional marine conditions using local NOAA OISST and chlorophyll datasets, with transparent screening-level analysis.</p>
+            <div class="hero-buttons">
+                <button class="primary-button" onclick="launchDashboard()">Launch ORCA →</button>
+                <button class="secondary-button" onclick="scrollToAsk()">Explore ORCA ⊙</button>
+            </div>
+            <div class="hero-stats">
+                <div><strong>NOAA OISST</strong><span>SST SOURCE</span></div>
+                <div><strong>EPSG:4326</strong><span>QUERY COORDINATES</span></div>
+                <div><strong>Local NetCDF</strong><span>DATA MODE</span></div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="ocean-card">
+                <div class="ocean-card-header">
+                    <div>Illustrative regional map</div>
+                    <span class="monsoon">Mockup — not live data</span>
+                </div>
+                <div class="fake-ocean-map">
+                    <div class="coordinate-top">18.00°N / 70.00°E</div>
+                    <div class="ocean-wave wave-one"></div>
+                    <div class="ocean-wave wave-two"></div>
+                    <div class="ocean-wave wave-three"></div>
+                    <div class="map-label goa-label"><span></span>Goa Observation Buoy</div>
+                    <div class="map-label shelf-label"><span></span>Chennai Shelf</div>
+                    <div class="map-label lakshadweep-label"><span></span>Lakshadweep Basin</div>
+                    <div class="station-card">
+                        <div class="station-title">Example Station Goa-04</div>
+                        <div class="station-location">15.49°N, 73.82°E</div>
+                        <div class="station-values">
+                            <div><small>Sea Surface Temp</small><strong>28.6°C</strong><em>(+0.3°)</em></div>
+                            <div><small>Chlorophyll-a</small><strong>1.18</strong><em>mg/m³</em></div>
+                        </div>
+                    </div>
+                    <div class="depth-bar">
+                        <span>Depth: Epipelagic (0m)</span>
+                        <div><i></i></div>
+                        <span>Abyssal (4000m+)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ASK ORCA -->
+    <section id="askSection" class="ask-section">
+        <div class="section-eyebrow"><span>◉</span>AUTONOMOUS SCIENTIFIC REASONING</div>
+        <h2>Ask ORCA</h2>
+        <p>Explore ocean conditions using natural language.</p>
+
+        <div class="demo-chat-card">
+            <div class="demo-question">What is the SST and chlorophyll condition near Goa?<span>♙</span></div>
+            <div class="trace-header">
+                <span>● MULTI-AGENT SYNTHESIS TRACE</span>
+                <strong>5 workflow steps</strong>
+            </div>
+            <div class="demo-agents">
+                <div class="demo-agent"><span class="check">✓</span><div><strong>Router Agent</strong><small>Query decomposed</small></div></div>
+                <div class="demo-agent"><span class="check">✓</span><div><strong>SST Specialist</strong><small>NOAA OISST</small></div></div>
+                <div class="demo-agent"><span class="check">✓</span><div><strong>SST Outlook</strong><small>Trend extrapolation</small></div></div>
+                <div class="demo-agent"><span class="check">✓</span><div><strong>Chlorophyll Specialist</strong><small>Copernicus Marine</small></div></div>
+                <div class="demo-agent"><span class="check">✓</span><div><strong>Marine Advisory</strong><small>Evidence synthesis</small></div></div>
+            </div>
+            <div class="demo-answer">
+                <div class="answer-icon">≋</div>
+                <div>
+                    <p>Illustrative response only. Results depend on the local datasets available to the server and the selected region; missing data is reported rather than estimated.</p>
+                    <div class="answer-meta">Demo content — not a current observation or operational advisory</div>
+                </div>
+            </div>
+            <button class="view-dashboard-button" onclick="launchDashboard()">View Ocean Dashboard ↗</button>
+        </div>
+
+        <div class="ask-input-card">
+            <textarea id="landingQuery" placeholder="Ask ORCA about the ocean..."></textarea>
+            <div class="input-toolbar">
+                <span>♧</span><span>⌖</span><span>⌘</span>
+                <span class="epsg">EPSG:4326 Ready</span>
+                <button onclick="launchDashboardWithQuery()">Analyze →</button>
+            </div>
+        </div>
+
+        <div class="suggestions">
+            <span>Suggested inquiries:</span>
+            <button onclick="useLandingSuggestion('What is the SST near Chennai?')">What is the SST near Chennai?</button>
+            <button onclick="useLandingSuggestion('What is the chlorophyll level near Goa?')">What is the chlorophyll level near Goa?</button>
+            <button onclick="useLandingSuggestion('How are ocean conditions changing?')">How are ocean conditions changing?</button>
+            <button onclick="useLandingSuggestion('Analyze this coastal region.')">Analyze this coastal region.</button>
+        </div>
+    </section>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboardPage" class="dashboard-page hidden">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-mark">◉</div>
+            <div><strong>ORCA</strong><span>Command Deck</span></div>
+        </div>
+        <div class="live-grid">Ocean intelligence <strong>Screening</strong></div>
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+            <button class="active" type="button" data-target="missionControl" aria-controls="missionControl" aria-current="location"><span aria-hidden="true">◎</span>Overview</button>
+            <button type="button" data-target="mapPanel" aria-controls="mapPanel"><span aria-hidden="true">≋</span>Ocean map</button>
+            <button type="button" data-target="trendSection" aria-controls="trendSection"><span aria-hidden="true">▣</span>Trends</button>
+            <button type="button" data-target="tracePanel" aria-controls="tracePanel"><span aria-hidden="true">♧</span>Analysis trace</button>
+        </nav>
+        <div class="sidebar-bottom">
+            <span>Data mode</span><strong id="dataMode">LIVE / LOCAL</strong>
+        </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+        <header class="dashboard-header" id="missionControl">
+            <div>
+                <div class="header-title">Marine intelligence</div>
+                <div class="header-subtitle">Regional conditions · Screening-level analysis</div>
+            </div>
+            <div class="header-actions">
+                <form id="locationSearch" class="location-search" role="search">
+                    <label class="visually-hidden" for="locationQuery">Search worldwide locations</label>
+                    <input id="locationQuery" type="search" minlength="2" maxlength="100" placeholder="Search worldwide locations" autocomplete="off">
+                    <button type="submit">Search</button>
+                    <div id="locationResults" class="location-results hidden" role="listbox" aria-label="Location results"></div>
+                </form>
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button>
+            </div>
+        </header>
+
+        <div class="sector-bar">
+            <div class="sector-information">
+                <span class="active-sector">● ACTIVE SECTOR</span>
+                <strong id="selectedSector">Selected region</strong>
+                <span class="separator">•</span>
+                <span class="coordinate">⌖ <span id="selectedCoordinate">15.49° N, 73.82° E</span></span>
+            </div>
+            <div class="sector-actions">
+                <span class="sync-badge">◈ Local dataset analysis</span>
+                <button class="analyze-button" onclick="runAnalysis()">◉ Analyze Region</button>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- METRIC CARDS -->
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-title">SEA SURFACE TEMP<span>♨</span></div>
+                    <div class="metric-value"><span id="sstValue">--</span><small>°C</small><em id="sstDelta">Awaiting analysis</em></div>
+                    <div class="metric-subtitle">Regional OISST mean</div>
+                    <div class="metric-progress"><div id="sstProgress" style="width:0%"></div></div>
+                    <div class="metric-footer">NOAA OISST<span id="sstStatus">NO DATA</span></div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-title">CHLOROPHYLL-A BIO-MASS<span>♧</span></div>
+                    <div class="metric-value"><span id="chlValue">--</span><small>mg/m³</small><em id="chlStatus">Awaiting analysis</em></div>
+                    <div class="metric-subtitle">Regional chlorophyll screening</div>
+                    <div class="metric-progress chlorophyll"><div id="chlProgress" style="width:0%"></div></div>
+                    <div class="metric-footer">Copernicus Marine<span id="chlMetricStatus">NO DATA</span></div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-title">MARINE RISK SCREENING<span>◉</span></div>
+                    <div class="risk-value" id="marineRiskValue">INSUFFICIENT DATA</div>
+                    <div class="metric-subtitle" id="riskExplanation">Run an analysis to assess available indicators.</div>
+                    <div class="metric-footer">Screening only<span id="riskCoverage">NO DATA</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">EVIDENCE COVERAGE<span>✳</span></div>
+                    <div class="metric-value"><span id="healthScore">0</span><small>/2 indicators</small></div>
+                    <div class="metric-subtitle" id="healthExplanation">Requires measured regional data.</div>
+                    <div class="metric-progress health"><div id="healthProgress" style="width:0%"></div></div>
+                    <div class="metric-footer">Evidence coverage<span id="healthCoverage">NO DATA</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">LOCAL WEATHER<span>☁</span></div>
+                    <div class="weather-value" id="weatherCondition">Loading…</div>
+                    <div class="metric-subtitle"><span id="weatherTemperature">--</span> · <span id="weatherStatus">Forecast unavailable</span></div>
+                    <div class="metric-footer">Windy<span>POINT FORECAST</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">WIND CONDITIONS<span>➤</span></div>
+                    <div class="weather-value" id="windValue">--</div>
+                    <div class="metric-subtitle" id="windDirection">Waiting for forecast</div>
+                    <div class="metric-footer">10 m wind<span id="windStatus">NO DATA</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">WIND GUSTS<span>↗</span></div>
+                    <div class="weather-value" id="windGusts">--</div>
+                    <div class="metric-subtitle" id="weatherRainCloud">Forecast rain and cloud conditions</div>
+                    <div class="metric-footer">Windy<span id="gustStatus">FORECAST</span></div>
+                </div>
+            </div>
+
+            <section class="forecast-strip panel" aria-labelledby="forecastTitle">
+                <div class="forecast-strip-heading">
+                    <div><h3 id="forecastTitle">7-day local forecast</h3><p>Point forecast from Windy · not marine conditions</p></div>
+                    <span id="forecastSource" class="source-label">Waiting for location</span>
+                </div>
+                <div id="forecastCards" class="forecast-cards" aria-live="polite">
+                    <div class="forecast-empty">Choose a location to load the forecast.</div>
+                </div>
+            </section>
+
+            <!-- MAP + AGENT TRACE -->
+            <div class="middle-grid">
+                <!-- MAP -->
+                <section class="panel map-panel" id="mapPanel">
+                    <div class="panel-header">
+                        <div><h3>◉ Ocean conditions map</h3><span class="sector-tag">Explore · select a point to analyze</span></div>
+                        <button id="mapFullscreen" class="map-fullscreen-button" type="button" onclick="toggleMapFullscreen()" aria-label="Enter map full screen">⛶ Full screen</button>
+                    </div>
+                    <div class="map-tabs">
+                        <div class="map-view-controls" role="group" aria-label="Choose map">
+                            <button type="button" class="active" data-map-view="leaflet" aria-pressed="true">Ocean map</button>
+                            <button type="button" data-map-view="windy" aria-pressed="false">Windy forecast</button>
+                        </div>
+                        <label class="basemap-select" for="basemapSelect">Basemap (ocean map)
+                            <select id="basemapSelect" aria-label="Choose map basemap">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="ocean">Ocean</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="oceanMap" class="ocean-map"></div>
+                    <div id="windyMapContainer" class="windy-map-container hidden">
+                        <iframe
+                            id="windyMapFrame"
+                            title="Interactive Windy weather forecast map"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                        <div id="windyMapLocation" class="windy-map-location" aria-live="polite"></div>
+                    </div>
+                    <div class="map-overlay-card">
+                        <div class="overlay-title" id="selectedPointName">Goa Offshore Node</div>
+                        <div class="overlay-coordinate" id="mapCoordinate">15.49°N, 73.82°E</div>
+                        <div class="overlay-grid">
+                            <div><small>Thermal Field</small><strong id="mapSst">--</strong></div>
+                            <div><small>Chlorophyll-a</small><strong id="mapChl">--</strong></div>
+                        </div>
+                    </div>
+                    <div class="map-legend" id="mapLegend"><span class="legend-dot sst-dot"></span><span id="mapLegendText">Selected point only · no gridded data overlay</span></div>
+                    <div class="map-data-note">The map shows basemap tiles and the selected analysis point. It does not render gridded ocean or weather overlays.</div>
+                </section>
+
+                <!-- AGENT TRACE -->
+                <section class="panel trace-panel" id="tracePanel">
+                    <div class="panel-header">
+                        <h3>♧ Agent execution trace</h3>
+                        <span class="agents-active">● <span id="agentCount">0</span> Steps</span>
+                    </div>
+                    <div class="mission-prompt">
+                        <strong>⌁ Mission Intent / Prompt:</strong>
+                        <p id="tracePrompt">Analyze current marine conditions for the selected region.</p>
+                    </div>
+                    <div id="agentTrace" class="agent-trace">
+                        <div class="trace-empty">Run an analysis to see specialist agents working.</div>
+                    </div>
+                    <div class="query-box">
+                        <textarea id="queryInput" placeholder="Prompt ORCA agents..."></textarea>
+                        <button onclick="runAnalysis()">Query →</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- INTERACTIVE TIME SERIES -->
+            <section id="trendSection" class="trend-section">
+                <div class="section-heading">
+                    <div><span class="section-kicker">REGIONAL SIGNALS</span><h2>Conditions over time</h2><p>Observed datasets, model forecasts, and screening summaries are identified separately.</p></div>
+                    <span class="interaction-hint">Hover or focus a chart point for details</span>
+                </div>
+                <div class="chart-grid">
+                <section class="panel chart-panel">
+                    <div class="panel-header">
+                        <div><h3>Sea surface temperature</h3><p>NOAA OISST observations / outlook</p></div>
+                    </div>
+                    <div class="chart-area"><canvas id="oceanChart" aria-label="Sea surface temperature trend chart"></canvas></div>
+                    <div class="chart-footer"><span id="sstChartSource">Waiting for analysis</span><strong id="trendSummary">No trend loaded</strong></div>
+                </section>
+                <section class="panel chart-panel">
+                    <div class="panel-header"><div><h3>Chlorophyll-a</h3><p>Regional concentration · screening only</p></div></div>
+                    <div class="chart-area chart-empty" role="status">The available chlorophyll dataset provides a regional summary, not a historical time series.</div>
+                    <div class="chart-footer"><span id="chlChartSource">Awaiting chlorophyll data</span><strong id="chlTrendSummary">--</strong></div>
+                </section>
+                <section class="panel chart-panel">
+                    <div class="panel-header"><div><h3>Weather outlook</h3><p>Daily minimum and maximum air temperature</p></div></div>
+                    <div class="chart-area"><canvas id="weatherChart" aria-label="Daily weather temperature forecast chart"></canvas></div>
+                    <div class="chart-footer"><span>Windy point forecast</span><strong id="weatherTrendSummary">No forecast loaded</strong></div>
+                </section>
+                <section class="panel chart-panel">
+                    <div class="panel-header"><div><h3>Environmental risk indicators</h3><p>Current screening levels · not a diagnosis or warning</p></div></div>
+                    <div class="chart-area"><canvas id="riskChart" role="img" aria-label="Current marine heat and chlorophyll screening levels"></canvas></div>
+                    <div class="chart-footer"><span id="riskChartSource">Requires measured data</span><strong id="riskTrendSummary">Insufficient data</strong></div>
+                </section>
+                </div>
+            </section>
+
+            <!-- ADVISORY -->
+            <div class="bottom-grid">
+                <section class="panel advisory-panel">
+                    <div class="panel-header">
+                        <div><h3>◉ ORCA marine assessment</h3><p>Transparent evidence synthesis</p></div>
+                        <span class="advisory-badge">SCREENING ONLY</span>
+                    </div>
+                    <div id="advisoryContent" class="advisory-content">
+                        <div class="advisory-placeholder">
+                            <div class="placeholder-icon">◉</div>
+                            <h4>Ready for analysis</h4>
+                            <p>Ask ORCA a question or select Analyze Region to retrieve evidence from the specialist agents.</p>
+                        </div>
+                    </div>
+                    <div class="source-footer">
+                        <span>Sources:</span><span class="source-chip">NOAA OISST</span><span class="source-chip">Copernicus Marine</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</section>
+
+<div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="polite" aria-atomic="true">
+    <div class="loader-card">
+        <div class="loader-spinner"></div>
+        <strong>ORCA is consulting specialist agents</strong>
+        <span>Routing marine evidence...</span>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

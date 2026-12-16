@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+langgraph
+xarray
+numpy
+netCDF4
+python-dotenv
+pydantic
+requests
+google-genai
